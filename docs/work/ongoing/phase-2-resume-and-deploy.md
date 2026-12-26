@@ -1,7 +1,7 @@
 # Phase 2: Resume and first deploy
 
-Status: planned
-Updated: 2026-12-26
+Status: active
+Updated: 2026-12-27
 
 ## Read first
 
@@ -21,8 +21,6 @@ Approval to push, which publishes the site.
 
 ## Progress
 
-Not started. From Phase 1:
+Built and passing locally: data modules, `/resume`, the PDF, its checks, and the deploy job in `.github/workflows/check.yml`.
 
-- `npm run check` runs in CI through `.github/workflows/check.yml`.
-- Pages build to `resume.html`, not `resume/index.html`, so `/resume` loads without a redirect.
-- The privacy check reads text files only. Run extracted PDF text through `findPrivateDetails`.
+Next, once the owner approves: enable GitHub Pages with GitHub Actions as the source, push to `main`, then confirm on the live URL that `/resume` and `/marcelino-franco-resume.pdf` load and `/docs/facts.html` returns 404.

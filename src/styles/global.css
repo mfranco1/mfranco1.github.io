@@ -1,0 +1,45 @@
+:root {
+  --ink: #1d1917;
+  --muted: #5e5550;
+  --paper: #faf6f0;
+  --rule: #d9cfc4;
+  --accent: #6e1f2f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+main {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: 2rem clamp(1.25rem, 5vw, 3rem) 4rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

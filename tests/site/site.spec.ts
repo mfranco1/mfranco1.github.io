@@ -17,9 +17,10 @@ test("built files contain no private details", () => {
   const violations = globSync(
     "dist/**/*.{html,js,css,json,xml,txt,svg}",
   ).flatMap((file) =>
-    findPrivateDetails(readFileSync(file, "utf8")).map(
-      (match) => `${file}: ${match}`,
-    ),
+    // Font unicode ranges look like phone numbers.
+    findPrivateDetails(
+      readFileSync(file, "utf8").replace(/unicode-range:[^;}]*/g, ""),
+    ).map((match) => `${file}: ${match}`),
   );
   expect(violations).toEqual([]);
 });

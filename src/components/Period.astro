@@ -1,0 +1,19 @@
+---
+import type { Period } from "../data/schema";
+
+type Props = Period;
+
+const { start, end } = Astro.props;
+
+const format = (month: string) =>
+  new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<p class="period">
+  <time datetime={start}>{format(start)}</time> to{" "}
+  {end === "present" ? "present" : <time datetime={end}>{format(end)}</time>}
+</p>

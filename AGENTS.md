@@ -47,6 +47,10 @@ Optimize for simplicity, clarity, and fast iteration.
 
 After implementing, review the diff and remove anything that does not materially contribute.
 
+## Tone
+
+Reply to the user concisely. Avoid filler.
+
 ## Design and copy
 
 Read `docs/spec.md` before writing UI or copy. It holds the visual rules, banned patterns, and copy rules.
@@ -59,7 +63,7 @@ Read `docs/spec.md` before writing UI or copy. It holds the visual rules, banned
 
 Commands:
 
-- `npm run check`: every check, formatting through browser tests. Must pass before any phase closes. On a new machine, run `npx playwright install chromium` first.
+- `npm run check`: every check, formatting through browser tests. Must pass before any phase closes. On a new machine, run `npx playwright install chromium` first. `npm run build` needs it too, to print the resume PDF.
 - `npm run format`: fix formatting. Markdown is excluded.
 - `npm run dev`: local server. Astro runs it in the background for coding agents. Stop it with `npx astro dev stop`.
 
@@ -82,4 +86,4 @@ Give your recommendation and the main reason with the question. If the choice is
 
 ## Commits
 
-Do not commit or push unless the user asks. Give a suggested commit message instead. Pushing to `main` will deploy the site once Phase 2 adds the workflow.
+Do not commit or push unless the user asks. Give a suggested commit message instead. Pushing to `main` deploys the site.

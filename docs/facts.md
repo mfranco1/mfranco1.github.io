@@ -10,7 +10,7 @@ Source: the owner's resume, December 2026. Condense wording freely, but do not c
 
 ## Projects
 
-**Clinsight** (September 2025 to present, active). Engineer, independent project. AI-assisted clinical patient management platform.
+**Clinsight** (September 2025 to present, active). Engineer, independent project. Intelligent patient management platform.
 - Working prototype covering the patient encounter: history, physical examination, diagnostic reasoning, and management planning
 - Patient registration, longitudinal records, SOAP documentation, medications, laboratory and diagnostic interpretation, timelines, dashboards, AI-assisted suggestions, differential diagnosis support, management plan assistance, and patient-specific academic notes
 - Requirements came from clinical practice: fragmented longitudinal information, important history not carried forward, and repeated manual searching across references
@@ -19,11 +19,12 @@ Source: the owner's resume, December 2026. Condense wording freely, but do not c
 **ResQ Dispatch** (December 2025 to January 2026, no longer active). Researcher and engineer, Department of Emergency Medicine, Philippine General Hospital.
 - Proof of concept exploring automation of emergency medical services dispatcher workflows, part of an Emergency Medicine research project
 
-**Meducation** (September 2026 to present, active, `https://meducation-app.com`). Founder.
-- Study platform for medicine: board-style practice questions with explanations, and flashcards
-- Stack: React, TypeScript, Material UI, FastAPI, and PostgreSQL
-
 ## Experience
+
+**Founder, Meducation** (`https://meducation-app.com`). September 2026 to present, active.
+- Deployed and serving real users
+- Study platform for medicine: board-style practice questions, explanations, flashcards, and modules
+- Stack: React, TypeScript, Material UI, FastAPI, and PostgreSQL
 
 **Senior Software Engineer, Swapoo Labs, Inc.** Manila, Philippines. October 2018 to August 2021.
 - Built core backend APIs and services for a cryptocurrency wallet platform: tens of thousands of users, thousands of daily transactions, and millions of dollars in digital assets, in an engineering organization of about 60

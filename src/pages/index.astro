@@ -1,13 +1,16 @@
 ---
+import { profile } from "../data/profile";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base
-  title="Marcelino C. Franco III"
-  description="Portfolio of Marcelino C. Franco III, medical doctor and senior software engineer"
+  title={profile.name}
+  description={`Portfolio of ${profile.name}, ${profile.credential}. ${profile.title}.`}
 >
-  <h1>Marcelino C. Franco III</h1>
-  <p>Medical doctor and senior software engineer</p>
+  <h1>
+    {profile.name}, {profile.credential}
+  </h1>
+  <p>{profile.title}</p>
   <p>
     <a href="/resume">Resume</a>
   </p>
