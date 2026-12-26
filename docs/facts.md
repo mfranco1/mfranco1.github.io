@@ -19,7 +19,7 @@ Source: the owner's resume, December 2026. Condense wording freely, but do not c
 **ResQ Dispatch** (December 2025 to January 2026, no longer active). Researcher and engineer, Department of Emergency Medicine, Philippine General Hospital.
 - Proof of concept exploring automation of emergency medical services dispatcher workflows, part of an Emergency Medicine research project
 
-**Meducation** (active, `https://meducation-app.com`). Role and dates: to be confirmed.
+**Meducation** (September 2026 to present, active, `https://meducation-app.com`). Founder.
 - Study platform for medicine: board-style practice questions with explanations, and flashcards
 - Stack: React, TypeScript, Material UI, FastAPI, and PostgreSQL
 

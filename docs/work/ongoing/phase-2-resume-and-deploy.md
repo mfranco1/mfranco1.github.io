@@ -21,4 +21,8 @@ Approval to push, which publishes the site.
 
 ## Progress
 
-Not started.
+Not started. From Phase 1:
+
+- `npm run check` runs in CI through `.github/workflows/check.yml`.
+- Pages build to `resume.html`, not `resume/index.html`, so `/resume` loads without a redirect.
+- The privacy check reads text files only. Run extracted PDF text through `findPrivateDetails`.

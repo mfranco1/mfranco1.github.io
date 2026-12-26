@@ -57,7 +57,13 @@ Read `docs/spec.md` before writing UI or copy. It holds the visual rules, banned
 - Look at UI changes in a real browser at mobile and desktop widths. Passing checks do not prove a layout looks right.
 - Before calling work complete, run the relevant checks and report failures.
 
-Commands: none yet. Phase 1 adds them here, including `npm run check`, which must pass before any phase closes.
+Commands:
+
+- `npm run check`: every check, formatting through browser tests. Must pass before any phase closes. On a new machine, run `npx playwright install chromium` first.
+- `npm run format`: fix formatting. Markdown is excluded.
+- `npm run dev`: local server. Astro runs it in the background for coding agents. Stop it with `npx astro dev stop`.
+
+Browser tests cover every page in `dist/`, so run `npm run build` before running `npx playwright test` alone. Privacy and copy rules live in `tests/content-rules.ts`. TypeScript stays on 6 until `typescript-eslint` and `@astrojs/check` support 7.
 
 ## Documentation
 
