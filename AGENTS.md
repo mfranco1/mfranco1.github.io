@@ -76,4 +76,4 @@ Give your recommendation and the main reason with the question. If the choice is
 
 ## Commits
 
-Commit or push only when the user asks. Pushing to `main` will deploy the site once Phase 2 adds the workflow.
+Do not commit or push unless the user asks. Give a suggested commit message instead. Pushing to `main` will deploy the site once Phase 2 adds the workflow.
