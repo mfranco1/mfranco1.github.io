@@ -9,7 +9,7 @@ Updated: 2026-12-26
 
 ## Scope
 
-Create the typed, validated data modules for the profile, experience, education, skills, and projects. Build `/resume` with print styles. Generate the PDF at build time and add its checks. Add the deploy workflow.
+Create the typed, validated data modules for the profile, experience, education, skills, and projects. Build `/resume` with print styles. Generate the PDF at build time and add its checks. Add the deploy workflow. GitHub Pages is unpublished on purpose: turn it on with GitHub Actions as the source, never a branch, which would publish the repo's Markdown files. Confirm `/docs/facts.html` returns 404 after the deploy.
 
 ## Needs from the owner
 

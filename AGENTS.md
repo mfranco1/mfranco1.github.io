@@ -30,14 +30,14 @@ If the user asks for something outside the phases, do that instead.
 - **Patient data:** never open, copy, or derive anything from real patient records, even for reference. Write synthetic records from scratch, using type definitions only.
 - **Claims:** never invent or inflate a fact, date, metric, or credential. If it is not in `docs/facts.md`, ask.
 - **Clinical content:** never silently change numbers, units, or medical terminology. The owner reviews all clinical content before it ships.
-- **Sibling projects** are read-only. Never write, install, build, or run git commands that change state in them.
+- **Sibling projects** are read-only.
 
 ## Engineering rules
 
 Optimize for simplicity, clarity, and fast iteration.
 
-- Implement the simplest correct solution for current requirements. No speculative features or architecture.
-- Extend or simplify existing code before adding files, layers, or configuration. A little duplication beats a premature abstraction.
+- Implement the simplest correct solution for current requirements. 
+
 - Prefer platform, Astro, and existing-dependency features over hand-rolled equivalents. Add a dependency only when it replaces meaningful code.
 - Keep resume, project, and skill content in typed data modules. Validate it once, at build time. Components hold none of it.
 - When replacing something, delete the obsolete code, tests, docs, and scripts in the same change.
@@ -55,7 +55,7 @@ Read `docs/spec.md` before writing UI or copy. It holds the visual rules, banned
 
 - Test observable behavior: what a visitor sees or a caller gets. Do not assert implementation details or repeat the same coverage across suites.
 - Look at UI changes in a real browser at mobile and desktop widths. Passing checks do not prove a layout looks right.
-- Before calling work complete, run the relevant checks. Report failures and skipped steps honestly.
+- Before calling work complete, run the relevant checks and report failures.
 
 Commands: none yet. Phase 1 adds them here, including `npm run check`, which must pass before any phase closes.
 
@@ -69,8 +69,6 @@ Docs hold what an agent would get wrong after reading the code. If code, lint, o
 - `docs/work/ongoing/`: one short tracker per unfinished phase, deleted when done
 
 Keep each fact in one doc and link to it from the others. Tighten existing text instead of appending. Do not create new docs without a clear need.
-
-This file is the only agent instruction file. Do not add a `CLAUDE.md` or other tool-specific copy: Claude Code skips `AGENTS.md` when a `CLAUDE.md` exists.
 
 ## Asking for decisions
 
