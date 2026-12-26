@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "format": "prettier --write .",
-    "check": "prettier --check . && eslint . && astro check && vitest run --dir tests/unit && astro build && playwright test"
+    "check": "prettier --check . && eslint . && astro check && vitest run --dir tests/unit && astro build && playwright test",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "astro": "^7.5.3"
@@ -20,11 +21,19 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "unpdf": "^3.1.0",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{js,ts,astro}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "!(*.js|*.ts|*.astro)": "prettier --write --ignore-unknown"
   }
 }
