@@ -21,7 +21,7 @@ export const projects = projectsSchema.parse([
   },
   {
     name: "ResQ Dispatch",
-    role: "Researcher and engineer",
+    role: "Researcher and Engineer",
     organization:
       "Department of Emergency Medicine, Philippine General Hospital",
     period: { start: "2025-12", end: "2026-01" },
