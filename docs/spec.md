@@ -31,6 +31,7 @@
 
 - **Palette:** architectural burgundy, warm off-white, and near-black.
 - **Type:** one self-hosted sans family. Default: Hanken Grotesk. Hierarchy comes from scale, weight, rules, and whitespace.
+- **Tokens:** `src/styles/global.css` holds the design tokens. Use them for color, type size, and spacing. Reuse or extend the scale before writing a one-off value, and comment any exception. Print styles are exempt.
 - **Motion:** optional. Layout and type must work without it. Respect reduced-motion settings.
 - **Banned:**
   - Glowing gradients, blur blobs, glassmorphism, and cursor spotlight grids

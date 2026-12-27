@@ -12,58 +12,85 @@
   --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
   --text-3xl: clamp(2.375rem, 1.3rem + 4.4vw, 5.25rem);
 
+  --tracking-tight: -0.02em;
+  --measure: 65ch;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
   --space-s: 1rem;
   --space-m: 1.5rem;
   --space-l: 2.5rem;
   --space-xl: clamp(4rem, 3rem + 4vw, 7rem);
   --gutter: clamp(1.25rem, 5vw, 3rem);
+
+  --divider: 1px solid var(--rule);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* Astro bundles this file after the page styles. The layer lets page styles win anyway. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  overflow-wrap: break-word;
-}
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
 
-h1,
-h2,
-h3 {
-  line-height: 1.15;
-  text-wrap: balance;
-}
+  h1,
+  h2,
+  h3,
+  p,
+  ul {
+    margin: 0;
+  }
 
-p,
-li {
-  text-wrap: pretty;
-}
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    text-wrap: balance;
+  }
 
-a {
-  color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-
-.detail {
-  display: flex;
-  gap: 0.625em;
-
-  svg {
-    flex-shrink: 0;
-    /* Centers the icon on the first line of text. */
-    margin-block-start: calc((1lh - 1.125em) / 2);
+  h2 {
     color: var(--accent);
   }
-}
 
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  ul {
+    padding-inline-start: 1.125rem;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .detail {
+    display: flex;
+    gap: 0.625em;
+
+    svg {
+      flex-shrink: 0;
+      /* Centers the icon on the first line of text. */
+      margin-block-start: calc((1lh - 1.125em) / 2);
+      color: var(--accent);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
 }
