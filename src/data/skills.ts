@@ -6,7 +6,7 @@ export const skills = skillsSchema.parse([
     items: ["Python", "FastAPI", "Flask", "SQL", "PostgreSQL", "AWS"],
   },
   {
-    label: "Working knowledge",
+    label: "Working Knowledge",
     items: [
       "TypeScript",
       "JavaScript",

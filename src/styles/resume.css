@@ -164,20 +164,11 @@ li + li {
 
   article {
     gap: 0.1rem 1.5rem;
+    break-inside: avoid;
   }
 
   article + article {
     margin-block-start: 0.6rem;
-  }
-
-  h3,
-  article > .detail,
-  .details {
-    break-after: avoid;
-  }
-
-  li {
-    break-inside: avoid;
   }
 
   li + li {

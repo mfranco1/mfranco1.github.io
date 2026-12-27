@@ -46,6 +46,7 @@
 - Be brief. Say it once. Cut filler and hedges.
 - No em dashes. Use a period, comma, colon, or parentheses. Go easy on colons and semicolons.
 - Use the serial comma.
+- Headings and titles use title case. Latin honors stay lowercase ("cum laude").
 - One-liners take no closing period. Body text keeps normal punctuation.
 - No stock AI phrasing ("delve", "seamless", "robust", "leverage", "elevate", "unlock", "dive into", "it's important to note", "whether you're X or Y", "not just X but Y"), rhythmic triplets, rhetorical questions, exclamation marks, or emoji.
 - Error and status messages say what happened and what the user can do.
