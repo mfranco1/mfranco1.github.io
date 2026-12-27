@@ -138,6 +138,11 @@ article {
   }
 }
 
+.availability {
+  margin-block-end: var(--space-m);
+  font-size: var(--text-l);
+}
+
 .email {
   /* Smaller than --text-2xl on phones, so the address stays on one line. */
   font-size: clamp(1.5rem, 0.9rem + 2.8vw, 3.25rem);

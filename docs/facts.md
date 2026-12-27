@@ -6,6 +6,7 @@ Source: the owner's resume, December 2026. Condense wording freely, but do not c
 
 - Marcelino C. Franco III, MD
 - Medical doctor and senior software engineer
+- Open to senior engineering roles in health tech, remote or hybrid, and to consulting
 - Do not write "licensed" or "practicing" unless the owner confirms it.
 
 ## Projects

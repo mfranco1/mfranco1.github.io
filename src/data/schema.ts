@@ -14,6 +14,7 @@ export const profileSchema = z.strictObject({
   title: text,
   summary: text,
   intro: text,
+  availability: text,
   email: z.email(),
   links: z.array(z.strictObject({ label: text, url: z.url() })).min(1),
 });
