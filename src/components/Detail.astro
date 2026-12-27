@@ -1,0 +1,14 @@
+---
+import type { Calendar } from "@lucide/astro";
+
+interface Props {
+  icon: typeof Calendar;
+}
+
+const { icon: Icon } = Astro.props;
+---
+
+<div class="detail">
+  <Icon size="1.125em" stroke-width={1.75} />
+  <slot />
+</div>

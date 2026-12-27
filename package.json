@@ -11,6 +11,7 @@
     "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
+    "@lucide/astro": "^1.96.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {

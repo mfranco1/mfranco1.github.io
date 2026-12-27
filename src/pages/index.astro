@@ -1,4 +1,12 @@
 ---
+import {
+  Archive,
+  Briefcase,
+  BuildingComplex,
+  Calendar,
+  Globe,
+} from "@lucide/astro";
+import Detail from "../components/Detail.astro";
 import Period from "../components/Period.astro";
 import { clinicalTraining, experience } from "../data/experience";
 import { featuredWork } from "../data/featured-work";
@@ -40,13 +48,26 @@ const history = [...experience, ...clinicalTraining]
         <div>
           <h3>{work.name}</h3>
           <div class="meta">
-            <Period {...work.period} />
-            <p>{[work.role, work.organization].filter(Boolean).join(", ")}</p>
-            {work.period.end !== "present" && <p>Archived</p>}
+            <Detail icon={Calendar}>
+              <Period {...work.period} />
+            </Detail>
+            <Detail icon={Briefcase}>
+              <p>{work.role}</p>
+            </Detail>
+            {work.organization && (
+              <Detail icon={BuildingComplex}>
+                <p>{work.organization}</p>
+              </Detail>
+            )}
+            {work.period.end !== "present" && (
+              <Detail icon={Archive}>
+                <p>Archived</p>
+              </Detail>
+            )}
             {work.url && (
-              <p>
+              <Detail icon={Globe}>
                 <a href={work.url}>{displayUrl(work.url)}</a>
-              </p>
+              </Detail>
             )}
           </div>
         </div>
@@ -74,8 +95,12 @@ const history = [...experience, ...clinicalTraining]
         <div>
           <h3>{role ?? "Clinical training"}</h3>
           <div class="meta">
-            <p>{organization}</p>
-            <Period {...period} />
+            <Detail icon={BuildingComplex}>
+              <p>{organization}</p>
+            </Detail>
+            <Detail icon={Calendar}>
+              <Period {...period} />
+            </Detail>
           </div>
         </div>
         <p>{highlights[0]}</p>
