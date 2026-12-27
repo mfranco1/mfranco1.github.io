@@ -1,7 +1,7 @@
 # Phase 3: Visual system and home page
 
-Status: planned
-Updated: 2026-12-26
+Status: active
+Updated: 2026-12-27
 
 ## Read first
 
@@ -13,9 +13,9 @@ Set color, type, and spacing tokens. Build the home page: opening, selected work
 
 ## Exit checks
 
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] The owner approves screenshots at 375 and 1280 px
 
 ## Progress
 
-Not started.
+Home page and tokens are built, with a static entry for each project. Next: the owner reviews the screenshots and the new copy (`intro` in `src/data/profile.ts`, Meducation in `src/data/featured-work.ts`), then close this phase.

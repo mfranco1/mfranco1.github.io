@@ -13,6 +13,7 @@ export const profileSchema = z.strictObject({
   credential: text,
   title: text,
   summary: text,
+  intro: text,
   email: z.email(),
   links: z.array(z.strictObject({ label: text, url: z.url() })).min(1),
 });
@@ -31,18 +32,20 @@ export const positionsSchema = z
   )
   .min(1);
 
-export const projectsSchema = z
-  .array(
-    z.strictObject({
-      name: text,
-      role: text,
-      organization: text.optional(),
-      period,
-      summary: text,
-      highlights: z.array(text),
-      stack: z.array(text),
-    }),
-  )
+const project = z.strictObject({
+  name: text,
+  role: text,
+  organization: text.optional(),
+  period,
+  summary: text,
+  highlights: z.array(text),
+  stack: z.array(text),
+});
+
+export const projectsSchema = z.array(project).min(1);
+
+export const featuredWorkSchema = z
+  .array(project.extend({ url: z.url().optional() }))
   .min(1);
 
 export const educationSchema = z

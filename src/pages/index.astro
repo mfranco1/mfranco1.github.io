@@ -1,17 +1,107 @@
 ---
-import { profile } from "../data/profile";
+import Period from "../components/Period.astro";
+import { clinicalTraining, experience } from "../data/experience";
+import { featuredWork } from "../data/featured-work";
+import { profile, resumePdfPath } from "../data/profile";
+import { displayUrl } from "../display-url";
 import Base from "../layouts/Base.astro";
+import "../styles/home.css";
+
+const history = [...experience, ...clinicalTraining]
+  .filter(
+    ({ organization }) =>
+      !featuredWork.some(({ name }) => name === organization),
+  )
+  .sort((a, b) => b.period.start.localeCompare(a.period.start));
 ---
 
 <Base
   title={profile.name}
   description={`Portfolio of ${profile.name}, ${profile.credential}. ${profile.title}.`}
 >
-  <h1>
-    {profile.name}, {profile.credential}
-  </h1>
-  <p>{profile.title}</p>
-  <p>
-    <a href="/resume">Resume</a>
-  </p>
+  <header class="opening">
+    <nav aria-label="Site">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="/resume">Resume</a>
+    </nav>
+    <h1>
+      {profile.name}, {profile.credential}
+    </h1>
+    <p class="title">{profile.title}</p>
+    <p class="intro">{profile.intro}</p>
+  </header>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    {featuredWork.map((work) => (
+      <article class="work">
+        <div>
+          <h3>{work.name}</h3>
+          <div class="meta">
+            <Period {...work.period} />
+            <p>{[work.role, work.organization].filter(Boolean).join(", ")}</p>
+            {work.period.end !== "present" && <p>Archived</p>}
+            {work.url && (
+              <p>
+                <a href={work.url}>{displayUrl(work.url)}</a>
+              </p>
+            )}
+          </div>
+        </div>
+        <div>
+          <p class="summary">{work.summary}</p>
+          {work.highlights.length > 0 && (
+            <ul>
+              {work.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
+          {work.stack.length > 0 && (
+            <p class="meta">Stack: {work.stack.join(", ")}</p>
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    {history.map(({ role, organization, period, highlights }) => (
+      <article class="position">
+        <div>
+          <h3>{role ?? "Clinical training"}</h3>
+          <div class="meta">
+            <p>{organization}</p>
+            <Period {...period} />
+          </div>
+        </div>
+        <p>{highlights[0]}</p>
+      </article>
+    ))}
+    <p>
+      <a href="/resume">Full experience on the resume</a>
+    </p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p class="email">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    </p>
+    <ul>
+      {profile.links.map(({ label, url }) => (
+        <li>
+          <a href={url}>{label}</a>
+        </li>
+      ))}
+      <li>
+        <a href={resumePdfPath} download>
+          Resume PDF
+        </a>
+      </li>
+    </ul>
+  </section>
 </Base>

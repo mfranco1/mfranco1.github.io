@@ -107,7 +107,12 @@ test.describe("without JavaScript", () => {
   test("home is readable", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Resume" })).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Resume", exact: true }),
+    ).toBeVisible();
+    for (const name of ["Clinsight", "ResQ Dispatch", "Meducation"]) {
+      await expect(page.getByRole("heading", { name })).toBeVisible();
+    }
   });
 
   test("resume is complete", async ({ page, browser, baseURL }) => {
