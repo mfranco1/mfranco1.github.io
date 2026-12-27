@@ -13,7 +13,7 @@ const format = (month: string) =>
   });
 ---
 
-<p class="period">
+<p>
   <time datetime={start}>{format(start)}</time> to{" "}
   {end === "present" ? "present" : <time datetime={end}>{format(end)}</time>}
 </p>

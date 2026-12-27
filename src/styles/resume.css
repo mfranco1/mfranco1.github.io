@@ -66,9 +66,20 @@ h3 {
   font-size: var(--text-m);
 }
 
-.period,
-.organization {
+article > .detail,
+.details {
   color: var(--muted);
+}
+
+/* Lines the dates up with the heading by text, not by icon. */
+article > .detail > p {
+  align-self: baseline;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
 }
 
 article ul {
@@ -89,7 +100,7 @@ li + li {
     align-items: baseline;
   }
 
-  article > :not(h3, .period) {
+  article > :not(h3, .detail) {
     grid-column: 1 / -1;
   }
 }
@@ -160,8 +171,8 @@ li + li {
   }
 
   h3,
-  .period,
-  .organization {
+  article > .detail,
+  .details {
     break-after: avoid;
   }
 

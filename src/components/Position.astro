@@ -1,27 +1,39 @@
 ---
 import type { positionsSchema } from "../data/schema";
 import type { z } from "astro/zod";
+import { BuildingComplex, Calendar, Globe, MapPin } from "@lucide/astro";
 import { displayUrl } from "../display-url";
+import Detail from "./Detail.astro";
 import Period from "./Period.astro";
 
 type Props = z.infer<typeof positionsSchema>[number];
 
 const { role, organization, location, period, url, highlights, stack } =
   Astro.props;
-const details = [role && organization, location].filter(Boolean).join(", ");
 ---
 
 <article>
   <h3>{role ?? organization}</h3>
-  <Period {...period} />
-  <p class="organization">
-    {details}
-    {url && (
-      <>
-        , <a href={url}>{displayUrl(url)}</a>
-      </>
+  <Detail icon={Calendar}>
+    <Period {...period} />
+  </Detail>
+  <div class="details">
+    {role && (
+      <Detail icon={BuildingComplex}>
+        <p>{organization}</p>
+      </Detail>
     )}
-  </p>
+    {location && (
+      <Detail icon={MapPin}>
+        <p>{location}</p>
+      </Detail>
+    )}
+    {url && (
+      <Detail icon={Globe}>
+        <a href={url}>{displayUrl(url)}</a>
+      </Detail>
+    )}
+  </div>
   <ul>
     {highlights.map((highlight) => (
       <li>{highlight}</li>

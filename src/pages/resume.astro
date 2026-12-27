@@ -1,4 +1,14 @@
 ---
+import {
+  Briefcase,
+  BuildingComplex,
+  Calendar,
+  Download,
+  GraduationCap,
+  Mail,
+} from "@lucide/astro";
+import { GitHub, LinkedIn } from "../components/brand-icons";
+import Detail from "../components/Detail.astro";
 import Period from "../components/Period.astro";
 import Position from "../components/Position.astro";
 import { education } from "../data/education";
@@ -9,6 +19,8 @@ import { projects } from "../data/projects";
 import { skills } from "../data/skills";
 import Base from "../layouts/Base.astro";
 import "../styles/resume.css";
+
+const linkIcons: Record<string, typeof Mail> = { LinkedIn, GitHub };
 ---
 
 <Base
@@ -17,9 +29,11 @@ import "../styles/resume.css";
 >
   <nav aria-label="Site">
     <a href="/">Portfolio</a>
-    <a href={resumePdfPath} download>
-      Download PDF
-    </a>
+    <Detail icon={Download}>
+      <a href={resumePdfPath} download>
+        Download PDF
+      </a>
+    </Detail>
   </nav>
 
   <header>
@@ -29,11 +43,15 @@ import "../styles/resume.css";
     <p class="title">{profile.title}</p>
     <ul class="contact">
       <li>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <Detail icon={Mail}>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </Detail>
       </li>
-      {profile.links.map(({ url }) => (
+      {profile.links.map(({ label, url }) => (
         <li>
-          <a href={url}>{displayUrl(url)}</a>
+          <Detail icon={linkIcons[label]}>
+            <a href={url}>{displayUrl(url)}</a>
+          </Detail>
         </li>
       ))}
     </ul>
@@ -61,10 +79,19 @@ import "../styles/resume.css";
       {projects.map((project) => (
         <article>
           <h3>{project.name}</h3>
-          <Period {...project.period} />
-          <p class="organization">
-            {[project.role, project.organization].filter(Boolean).join(", ")}
-          </p>
+          <Detail icon={Calendar}>
+            <Period {...project.period} />
+          </Detail>
+          <div class="details">
+            <Detail icon={Briefcase}>
+              <p>{project.role}</p>
+            </Detail>
+            {project.organization && (
+              <Detail icon={BuildingComplex}>
+                <p>{project.organization}</p>
+              </Detail>
+            )}
+          </div>
           <p>{project.summary}</p>
           {project.highlights.length > 0 && (
             <ul>
@@ -98,8 +125,14 @@ import "../styles/resume.css";
       {education.map(({ degree, honors, school, period }) => (
         <article>
           <h3>{[degree, honors].filter(Boolean).join(", ")}</h3>
-          <Period {...period} />
-          <p class="organization">{school}</p>
+          <Detail icon={Calendar}>
+            <Period {...period} />
+          </Detail>
+          <div class="details">
+            <Detail icon={GraduationCap}>
+              <p>{school}</p>
+            </Detail>
+          </div>
         </article>
       ))}
     </div>
