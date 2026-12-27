@@ -9,7 +9,7 @@ export const profile = profileSchema.parse({
   intro:
     "Building intelligent clinical software and production backend systems. Previously de facto technical lead on a cryptocurrency wallet platform with tens of thousands of users. Then an MD with three years of clinical rotations at the Philippine General Hospital.",
   availability:
-    "Open to senior engineering roles in health tech, remote or hybrid, and to consulting",
+    "Open to engineering roles in health tech, remote or hybrid, and to consulting",
   email: "mcfranco16@gmail.com",
   links: [
     {

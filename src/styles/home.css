@@ -1,3 +1,8 @@
+html {
+  /* Keeps jump targets and focused links clear of the sticky nav. */
+  scroll-padding-block-start: 3.5rem;
+}
+
 p,
 ul,
 h1,
@@ -13,6 +18,7 @@ section {
   padding-inline: max(var(--gutter), (100% - 76rem) / 2);
 }
 
+nav,
 .opening,
 .contact {
   color: var(--paper);
@@ -23,15 +29,18 @@ section {
 }
 
 .opening {
-  padding-block-start: var(--space-m);
   background: var(--accent);
 }
 
 nav {
+  position: sticky;
+  inset-block-start: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem var(--space-m);
-  margin-block-end: var(--space-xl);
+  padding: 0.75rem var(--gutter);
+  background: var(--accent);
 
   a {
     padding-block: 0.25rem;
@@ -140,6 +149,7 @@ article {
 }
 
 #experience {
+  scroll-margin-block-start: var(--space-l);
   padding-block-start: 0;
 }
 

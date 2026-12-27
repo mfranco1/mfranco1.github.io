@@ -21,19 +21,25 @@ const history = [...experience, ...clinicalTraining]
       !featuredWork.some(({ name }) => name === organization),
   )
   .sort((a, b) => b.period.start.localeCompare(a.period.start));
+
+const contactLinks = profile.links.toSpliced(-1, 0, {
+  label: "Resume PDF",
+  url: resumePdfPath,
+});
 ---
 
 <Base
   title={profile.name}
   description={`Portfolio of ${profile.name}, ${profile.credential}. ${profile.title}.`}
 >
+  <nav aria-label="Site">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="/resume">Resume</a>
+  </nav>
+
   <header class="opening">
-    <nav aria-label="Site">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-      <a href="/resume">Resume</a>
-    </nav>
     <h1>
       {profile.name}, {profile.credential}
     </h1>
@@ -118,16 +124,13 @@ const history = [...experience, ...clinicalTraining]
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
     </p>
     <ul>
-      {profile.links.map(({ label, url }) => (
+      {contactLinks.map(({ label, url }) => (
         <li>
-          <a href={url}>{label}</a>
+          <a href={url} download={url === resumePdfPath}>
+            {label}
+          </a>
         </li>
       ))}
-      <li>
-        <a href={resumePdfPath} download>
-          Resume PDF
-        </a>
-      </li>
     </ul>
   </section>
 </Base>
